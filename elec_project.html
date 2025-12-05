@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>电子化项目文档</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #4a6fa5, #2c3e50);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: #4a6fa5;
+            border-radius: 2px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-top: 15px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-size: 1.8rem;
+            margin: 30px 0 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eaeaea;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2 i {
+            margin-right: 10px;
+            color: #4a6fa5;
+        }
+        
+        h3 {
+            color: #4a6fa5;
+            font-size: 1.4rem;
+            margin: 25px 0 15px;
+            display: flex;
+            align-items: center;
+            padding-left: 10px;
+            position: relative;
+        }
+        
+        h3 i {
+            margin-right: 8px;
+            color: #3498db;
+        }
+        
+        h3::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 20px;
+            background-color: #4a6fa5;
+            border-radius: 2px;
+        }
+        
+        p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        /* 优化后的解析模块样式 */
+        .parse-module {
+            margin-bottom: 40px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .parse-module:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .parse-header {
+            padding: 20px 25px;
+            display: flex;
+            align-items: center;
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .parse-header i {
+            margin-right: 12px;
+            font-size: 1.6rem;
+        }
+        
+        .word-parse .parse-header {
+            background: linear-gradient(135deg, #2b579a, #1e3a6f);
+        }
+        
+        .pdf-parse .parse-header {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .image-parse .parse-header {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+        }
+        
+        .parse-content {
+            padding: 25px;
+            background-color: white;
+        }
+        
+        /* 优化缩进效果的流程列表 */
+        .process-container {
+            margin-top: 15px;
+        }
+        
+        .process-flow {
+            list-style-type: none;
+            position: relative;
+            padding-left: 0;
+        }
+        
+        .process-flow li {
+            padding: 15px 15px 15px 60px;
+            margin-bottom: 10px;
+            position: relative;
+            border-radius: 8px;
+            background-color: #f8fafc;
+            border-left: 3px solid;
+            transition: background-color 0.2s ease;
+        }
+        
+        .process-flow li:hover {
+            background-color: #f0f7ff;
+        }
+        
+        .word-parse .process-flow li {
+            border-left-color: #2b579a;
+        }
+        
+        .pdf-parse .process-flow li {
+            border-left-color: #e74c3c;
+        }
+        
+        .image-parse .process-flow li {
+            border-left-color: #2ecc71;
+        }
+        
+        .process-step {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .word-parse .process-step {
+            background-color: #2b579a;
+        }
+        
+        .pdf-parse .process-step {
+            background-color: #e74c3c;
+        }
+        
+        .image-parse .process-step {
+            background-color: #2ecc71;
+        }
+        
+        .step-content {
+            font-size: 1rem;
+            color: #333;
+            line-height: 1.5;
+        }
+        
+        .step-detail {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #666;
+            padding-left: 15px;
+            border-left: 2px dashed #ddd;
+        }
+        
+        /* 技术难点样式优化 */
+        .challenge-container {
+            margin-top: 25px;
+        }
+        
+        .challenge-title {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: #e74c3c;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ffebee;
+        }
+        
+        .challenge-title i {
+            margin-right: 10px;
+        }
+        
+        .challenge-list {
+            list-style-type: none;
+        }
+        
+        .challenge-list li {
+            padding: 10px 15px 10px 40px;
+            margin-bottom: 8px;
+            background-color: #fff5f5;
+            border-radius: 6px;
+            position: relative;
+            transition: background-color 0.2s ease;
+        }
+        
+        .challenge-list li:hover {
+            background-color: #ffebee;
+        }
+        
+        .challenge-list li::before {
+            content: "⚠";
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        /* 其他样式保持不变 */
+        .status-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .status-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .status-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .status-card.achievement {
+            border-color: #2ecc71;
+        }
+        
+        .status-card.challenge {
+            border-color: #e74c3c;
+        }
+        
+        .horizontal-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 30px 0;
+            position: relative;
+        }
+        
+        .flow-step {
+            flex: 1;
+            min-width: 150px;
+            margin: 10px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .step-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #4a6fa5, #2c3e50);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin: 0 auto 15px;
+            box-shadow: 0 5px 15px rgba(74, 111, 165, 0.3);
+            transition: transform 0.3s ease;
+        }
+        
+        .step-circle:hover {
+            transform: translateY(-5px);
+        }
+        
+        .step-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .step-desc {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        /* 步骤连接线 */
+        .flow-step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 35px;
+            right: -30px;
+            width: 30px;
+            height: 2px;
+            background-color: #4a6fa5;
+            z-index: 0;
+        }
+        
+        .flow-step:not(:last-child)::before {
+            content: "";
+            position: absolute;
+            top: 30px;
+            right: -25px;
+            width: 0;
+            height: 0;
+            border-top: 7px solid transparent;
+            border-bottom: 7px solid transparent;
+            border-left: 10px solid #4a6fa5;
+            z-index: 0;
+        }
+        
+        .priority-box {
+            background-color: #f9f7ff;
+            border: 1px solid #d9cfff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .priority-title {
+            font-weight: bold;
+            color: #8e44ad;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .priority-list {
+            list-style-type: none;
+        }
+        
+        .priority-list li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .priority-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #8e44ad;
+            font-weight: bold;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eaeaea;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .doc-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #eaeaea;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        @media (max-width: 992px) {
+            .horizontal-flow {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .flow-step {
+                width: 100%;
+                max-width: 300px;
+                margin-bottom: 40px;
+            }
+            
+            .flow-step:not(:last-child)::after {
+                top: auto;
+                bottom: -30px;
+                right: 50%;
+                transform: translateX(50%);
+                width: 2px;
+                height: 30px;
+            }
+            
+            .flow-step:not(:last-child)::before {
+                top: auto;
+                bottom: -25px;
+                right: 50%;
+                transform: translateX(50%);
+                border-left: 7px solid transparent;
+                border-right: 7px solid transparent;
+                border-top: 10px solid #4a6fa5;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            .status-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .doc-meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .step-circle {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .parse-header {
+                padding: 15px 20px;
+                font-size: 1.2rem;
+            }
+            
+            .parse-content {
+                padding: 20px;
+            }
+            
+            .process-flow li {
+                padding: 12px 12px 12px 55px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-file-alt"></i> 电子化项目</h1>
+            <p class="subtitle">PDF/WORD/图片版试卷解析与题库结构化系统</p>
+            <div>
+                <span class="status-badge">进行中</span>
+                <span class="status-badge">已迭代多个版本</span>
+            </div>
+        </header>
+        
+        <section class="section">
+            <h2><i class="fas fa-bullseye"></i> 项目目标</h2>
+            <div class="highlight-box">
+                <p>将用户上传的PDF、WORD、图片版试卷高效准确地提取并转换为题库结构化的题目和试卷，支撑智能阅卷与题库建设，促进测验、作业、题库、联考等产品的商业化应用。</p>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-chart-line"></i> 项目现状</h2>
+            
+            <div class="status-container">
+                <!-- 项目进展 -->
+                <div class="status-card achievement">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="card-title">项目进展与成果</div>
+                    </div>
+                    <div class="card-content">
+                        <p>项目已持续一年，经历了多个版本的迭代，当前正在设计和开发新版解析算法与审核工具。</p>
+                        <ul class="status-list">
+                            <li>已成功开发多个版本并投入测试</li>
+                            <li>新版解析算法和审核工具正在积极开发中</li>
+                            <li>基础框架和核心功能已基本成型</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- 技术挑战 -->
+                <div class="status-card challenge">
+                    <div class="card-header">
+                        <div class="card-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="card-title">技术挑战与瓶颈</div>
+                    </div>
+                    <div class="card-content">
+                        <p>解析算法效果不稳定，难以满足业务场景的准确性和稳定性要求。</p>
+                        <ul class="status-list">
+                            <li>算法准确率波动较大，影响用户体验</li>
+                            <li>不同格式和学科的试卷解析效果差异明显</li>
+                            <li>复杂公式和图表提取存在技术瓶颈</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-cogs"></i> 解析算法说明</h2>
+            
+            <h3><i class="fas fa-sitemap"></i> 解析算法的流程：</h3>
+            
+            <!-- 横向流程图 -->
+            <div class="horizontal-flow">
+                <div class="flow-step">
+                    <div class="step-circle">1</div>
+                    <div class="step-title">原始内容提取</div>
+                    <div class="step-desc">从上传文件中提取原始文本、图像和公式等内容</div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-circle">2</div>
+                    <div class="step-title">整卷结构提取</div>
+                    <div class="step-desc">使用正则表达式提取试卷的整体结构（标题、题目、答案等）</div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-circle">3</div>
+                    <div class="step-title">单题解析</div>
+                    <div class="step-desc">对每道题目进行详细解析，提取题目内容和选项</div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-circle">4</div>
+                    <div class="step-title">知识点预测</div>
+                    <div class="step-desc">基于题目内容预测相关的知识点和学科分类</div>
+                </div>
+                
+                <div class="flow-step">
+                    <div class="step-circle">5</div>
+                    <div class="step-title">结构化输出</div>
+                    <div class="step-desc">将解析结果转换为标准化的题库数据结构</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Word文档解析模块 -->
+        <section class="section">
+            <h2><i class="fas fa-file-word"></i> 文档解析模块</h2>
+            
+            <div class="parse-module word-parse">
+                <div class="parse-header">
+                    <i class="fab fa-microsoft"></i> Word文档解析
+                </div>
+                <div class="parse-content">
+                    <h3><i class="fas fa-sitemap"></i> Word解析流程</h3>
+                    
+                    <div class="process-container">
+                        <ol class="process-flow">
+                            <li>
+                                <div class="process-step">1</div>
+                                <div class="step-content">
+                                    <strong>Xml 提取</strong>
+                                    <div class="step-detail">解析Word文档的XML结构，提取文本和元数据</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">2</div>
+                                <div class="step-content">
+                                    <strong>媒体文件处理</strong>
+                                    <div class="step-detail">处理插图、公式、wmf格式转换等媒体内容</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">3</div>
+                                <div class="step-content">
+                                    <strong>整卷结构正则提取</strong>
+                                    <div class="step-detail">使用正则表达式提取标题、题目、答案等结构信息</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">4</div>
+                                <div class="step-content">
+                                    <strong>题目答案关联</strong>
+                                    <div class="step-detail">建立题目与答案的对应关系</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">5</div>
+                                <div class="step-content">
+                                    <strong>单题解析</strong>
+                                    <div class="step-detail">对每道题目进行详细解析和内容提取</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">6</div>
+                                <div class="step-content">
+                                    <strong>知识点预测</strong>
+                                    <div class="step-detail">基于题目内容预测相关知识点</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">7</div>
+                                <div class="step-content">
+                                    <strong>结构化输出</strong>
+                                    <div class="step-detail">输出标准化的题目数据结构</div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                    
+                    <div class="challenge-container">
+                        <div class="challenge-title">
+                            <i class="fas fa-exclamation-triangle"></i> 技术难点
+                        </div>
+                        <ul class="challenge-list">
+                            <li>对wmf公式图的内容提取和处理</li>
+                            <li>对doc文档的内容提取和处理</li>
+                            <li>内容的格式的随机性</li>
+                            <li>不同学科的内容的差异性</li>
+                            <li>正则提取算法的不稳定性</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PDF文档解析模块 -->
+            <div class="parse-module pdf-parse">
+                <div class="parse-header">
+                    <i class="far fa-file-pdf"></i> PDF文档解析
+                </div>
+                <div class="parse-content">
+                    <h3><i class="fas fa-sitemap"></i> PDF解析流程</h3>
+                    
+                    <div class="process-container">
+                        <ol class="process-flow">
+                            <li>
+                                <div class="process-step">1</div>
+                                <div class="step-content">
+                                    <strong>MinerU解析工具</strong>
+                                    <div class="step-detail">使用MinerU工具进行PDF文档的初步解析</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">2</div>
+                                <div class="step-content">
+                                    <strong>媒体文件处理</strong>
+                                    <div class="step-detail">处理插图、公式、wmf格式转换等媒体内容</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">3</div>
+                                <div class="step-content">
+                                    <strong>整卷结构正则提取</strong>
+                                    <div class="step-detail">使用正则表达式提取标题、题目、答案等结构信息</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">4</div>
+                                <div class="step-content">
+                                    <strong>题目答案关联</strong>
+                                    <div class="step-detail">建立题目与答案的对应关系</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">5</div>
+                                <div class="step-content">
+                                    <strong>单题解析</strong>
+                                    <div class="step-detail">对每道题目进行详细解析和内容提取</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">6</div>
+                                <div class="step-content">
+                                    <strong>知识点预测</strong>
+                                    <div class="step-detail">基于题目内容预测相关知识点</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">7</div>
+                                <div class="step-content">
+                                    <strong>结构化输出</strong>
+                                    <div class="step-detail">输出标准化的题目数据结构</div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                    
+                    <div class="challenge-container">
+                        <div class="challenge-title">
+                            <i class="fas fa-exclamation-triangle"></i> 技术难点
+                        </div>
+                        <ul class="challenge-list">
+                            <li>MinerU解析相对较慢，需要替换为新的解析算法</li>
+                            <li>PDF文档格式多样，解析准确性有待提升</li>
+                            <li>扫描版PDF的OCR识别精度问题</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 图片版解析模块 -->
+            <div class="parse-module image-parse">
+                <div class="parse-header">
+                    <i class="far fa-image"></i> 图片版解析
+                </div>
+                <div class="parse-content">
+                    <h3><i class="fas fa-sitemap"></i> 图片解析流程</h3>
+                    
+                    <div class="process-container">
+                        <ol class="process-flow">
+                            <li>
+                                <div class="process-step">1</div>
+                                <div class="step-content">
+                                    <strong>图片预处理</strong>
+                                    <div class="step-detail">图像增强、去噪、二值化等预处理操作</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">2</div>
+                                <div class="step-content">
+                                    <strong>图片乱序处理</strong>
+                                    <div class="step-detail">处理图片顺序错乱问题，恢复正确顺序</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">3</div>
+                                <div class="step-content">
+                                    <strong>试题检测模型</strong>
+                                    <div class="step-detail">使用深度学习模型检测图片中的试题区域</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">4</div>
+                                <div class="step-content">
+                                    <strong>Nanonet OCR</strong>
+                                    <div class="step-detail">使用OCR技术识别图片中的文字内容</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">5</div>
+                                <div class="step-content">
+                                    <strong>大模型结构提取</strong>
+                                    <div class="step-detail">使用大语言模型提取内容结构信息</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">6</div>
+                                <div class="step-content">
+                                    <strong>图表归属算法</strong>
+                                    <div class="step-detail">确定图表与对应题目的归属关系</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">7</div>
+                                <div class="step-content">
+                                    <strong>单题解析</strong>
+                                    <div class="step-detail">对每道题目进行详细解析和内容提取</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">8</div>
+                                <div class="step-content">
+                                    <strong>知识点预测</strong>
+                                    <div class="step-detail">基于题目内容预测相关知识点</div>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="process-step">9</div>
+                                <div class="step-content">
+                                    <strong>结构化输出</strong>
+                                    <div class="step-detail">输出标准化的题目数据结构</div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                    
+                    <div class="challenge-container">
+                        <div class="challenge-title">
+                            <i class="fas fa-exclamation-triangle"></i> 技术难点
+                        </div>
+                        <ul class="challenge-list">
+                            <li>试题检测模型的准确性</li>
+                            <li>大模型结构提取需转换为正则（带框坐标）</li>
+                            <li>OCR的准确性，特别是对公式和特殊符号的识别</li>
+                            <li>图片质量差异导致的解析困难</li>
+                            <li>复杂图表与文字的分离问题</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="section">
+            <h2><i class="fas fa-tasks"></i> 当前阶段的重点工作</h2>
+            <div class="priority-box">
+                <div class="priority-title"><i class="fas fa-list-check"></i> 重点任务列表</div>
+                <ul class="priority-list">
+                    <li>配合新版审核工具提供解析的接口</li>
+                    <li>重构解析服务：简化项目代码，统一新旧解析算法，提升解析的效率</li>
+                    <li>建立各个环节的数据集并进行标注，常态化批量验证解析算法的效果及稳定性</li>
+                    <li>使用正则进行单题解析（现在是使用大模型进行单题解析，比较慢，刘帅正在开发正则的单题解析）</li>
+                    <li>解析算法的升级（整卷正则解析、单题解析、试题检测模型、wmf图片处理、OCR模型、化学结构式识别、学科学段预测、知识点预测）</li>
+                    <li>配套工具开发和升级</li>
+                </ul>
+            </div>
+        </section>
+        
+        <div class="doc-meta">
+            <div><i class="far fa-clock"></i> 项目周期：持续一年，多个版本迭代</div>
+            <div><i class="fas fa-code-branch"></i> 当前状态：开发新版解析算法和审核工具</div>
+        </div>
+        
+        <footer>
+            <p>电子化项目文档 &copy; 2023 | 最后更新日期：2023年10月</p>
+            <p>文档ID：DOC-ELEC-PROJ-001 | 机密等级：内部使用</p>
+        </footer>
+    </div>
+
+    <script>
+        // 添加交互效果：点击标题时显示/隐藏内容
+        document.addEventListener('DOMContentLoaded', function() {
+            const headers = document.querySelectorAll('h2, h3');
+            
+            headers.forEach(header => {
+                header.style.cursor = 'pointer';
+                header.addEventListener('click', function() {
+                    const nextElement = this.nextElementSibling;
+                    if (nextElement && (nextElement.classList.contains('highlight-box') || 
+                                       nextElement.classList.contains('priority-box') ||
+                                       nextElement.classList.contains('horizontal-flow') ||
+                                       nextElement.classList.contains('status-container'))) {
+                        
+                        if (nextElement.style.display === 'none') {
+                            nextElement.style.display = nextElement.classList.contains('status-container') ? 'grid' : 'flex';
+                        } else {
+                            nextElement.style.display = 'none';
+                        }
+                    }
+                });
+            });
+            
+            // 流程图步骤悬停效果
+            const stepCircles = document.querySelectorAll('.step-circle');
+            stepCircles.forEach(circle => {
+                circle.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.05)';
+                });
+                
+                circle.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // 解析模块悬停效果
+            const parseModules = document.querySelectorAll('.parse-module');
+            parseModules.forEach(module => {
+                module.addEventListener('mouseenter', function() {
+                    const header = this.querySelector('.parse-header');
+                    header.style.transform = 'scale(1.02)';
+                    header.style.transition = 'transform 0.3s ease';
+                });
+                
+                module.addEventListener('mouseleave', function() {
+                    const header = this.querySelector('.parse-header');
+                    header.style.transform = 'scale(1)';
+                });
+            });
+            
+            // 流程步骤悬停效果增强
+            const processSteps = document.querySelectorAll('.process-flow li');
+            processSteps.forEach(step => {
+                step.addEventListener('mouseenter', function() {
+                    const stepNumber = this.querySelector('.process-step');
+                    stepNumber.style.transform = 'translateY(-50%) scale(1.2)';
+                });
+                
+                step.addEventListener('mouseleave', function() {
+                    const stepNumber = this.querySelector('.process-step');
+                    stepNumber.style.transform = 'translateY(-50%) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
